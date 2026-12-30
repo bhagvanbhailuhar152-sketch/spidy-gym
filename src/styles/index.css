@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #080706;
+    --bg-card: #120f0d;
+    --bg-cream: #f2efe9;
+    --accent: #f0421c;
+    --accent-glow: #ff5a36;
+    --ink-light: #f5f2ed;
+    --ink-muted: #8f8881;
+    --ink-dark: #11100f;
+  }
+
+  html {
+    background-color: #080706;
+    color: #f5f2ed;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Arabic', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #080706;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080706;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2c2521;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f0421c;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Noto Sans Gujarati', 'Noto Sans Arabic', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Hollow outline coach name behind portraits */
+.coach-outline-name {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
+  transition: -webkit-text-stroke 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coach-card:hover .coach-outline-name {
+  -webkit-text-stroke: 1.5px rgba(240, 66, 28, 0.85);
+  color: rgba(240, 66, 28, 0.08);
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* Subtle film grain overlay for editorial texture */
+.noise-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Rolling odometer digit styling */
+.odometer-digit-viewport {
+  display: inline-block;
+  height: 1.05em;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.05em;
+}
+
+.odometer-digit-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ECG trace ambient pulse animation */
+@keyframes ecgPulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(240, 66, 28, 0.5));
+    opacity: 0.9;
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(240, 66, 28, 0.95));
+    opacity: 1;
+  }
+}
+
+.ecg-glow {
+  animation: ecgPulseGlow 1.6s ease-in-out infinite;
+}
+
+/* Heartbeat dot pulse */
+@keyframes pulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1.45);
+    opacity: 0.85;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-heartbeat {
+  animation: pulseDot 1.25s infinite ease-in-out;
+}
