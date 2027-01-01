@@ -18,7 +18,10 @@ export default function Pulse3DCanvas() {
     camera.position.z = 11;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const updatePixelRatio = () => {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
+    };
+    updatePixelRatio();
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -162,6 +165,7 @@ export default function Pulse3DCanvas() {
     const onResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      updatePixelRatio();
       renderer.setSize(window.innerWidth, window.innerHeight);
     };
     window.addEventListener('resize', onResize);
@@ -188,21 +192,27 @@ export default function Pulse3DCanvas() {
         return;
       }
 
-      const isMobile = window.innerWidth < 768;
-      const scaleMult = isMobile ? 0.56 : 1;
+      // Compute visible horizontal world span at z=0 so 3D props frame cleanly on phones, tablets, laptops & ultrawides
+      const halfVisW = Math.tan(THREE.MathUtils.degToRad(42 / 2)) * camera.position.z * camera.aspect;
+      const vw = window.innerWidth;
+      const isPhone = vw < 640;
+      const isTablet = vw >= 640 && vw < 1024;
+      const scaleMult = isPhone ? 0.45 : isTablet ? 0.68 : 0.96;
 
-      // Kettlebell trajectory: right lower-mid in Hero -> sweeps in & rotates prominently in Story
-      const kbX = (isMobile ? 2.1 : 4.2) - Math.sin(Math.min(scrollRatio, 1.5) * 1.2) * (isMobile ? 0.5 : 0.85) + pointer.x * 0.35;
-      const kbY = -1.35 + Math.sin(t * 1.1) * 0.14 + scrollRatio * 1.65 + pointer.y * 0.25;
+      // Kettlebell trajectory: right edge in Hero -> sweeps gracefully during Story
+      const kbBaseX = isPhone ? halfVisW * 0.72 : isTablet ? halfVisW * 0.76 : Math.min(4.5, halfVisW * 0.64);
+      const kbX = kbBaseX - Math.sin(Math.min(scrollRatio, 1.5) * 1.2) * (isPhone ? 0.25 : 0.7) + pointer.x * 0.3;
+      const kbY = (isPhone ? -0.45 : -1.25) + Math.sin(t * 1.1) * 0.14 + scrollRatio * 1.65 + pointer.y * 0.25;
       kettlebell.position.set(kbX, kbY, 0.5);
-      kettlebell.scale.setScalar(scaleMult * (0.95 + Math.min(scrollRatio, 1) * 0.18));
+      kettlebell.scale.setScalar(scaleMult * (0.95 + Math.min(scrollRatio, 1) * 0.16));
       kettlebell.rotation.x = 0.2 + scrollRatio * 1.8 + pointer.y * 0.28;
       kettlebell.rotation.y = -0.5 + t * 0.32 + scrollRatio * 2.9 + pointer.x * 0.45;
       kettlebell.rotation.z = Math.sin(t * 0.7) * 0.12;
 
-      // Weight Plate trajectory: left flank in Hero -> rotates across left side in Story
-      const wpX = (isMobile ? -2.0 : -4.4) + scrollRatio * 0.65 + pointer.x * 0.28;
-      const wpY = -0.45 + Math.cos(t * 0.9) * 0.14 + scrollRatio * 1.2 + pointer.y * 0.22;
+      // Weight Plate trajectory: left edge in Hero -> rotates across left side in Story
+      const wpBaseX = isPhone ? -halfVisW * 0.76 : isTablet ? -halfVisW * 0.78 : -Math.min(4.6, halfVisW * 0.66);
+      const wpX = wpBaseX + scrollRatio * (isPhone ? 0.3 : 0.65) + pointer.x * 0.26;
+      const wpY = (isPhone ? 0.55 : -0.45) + Math.cos(t * 0.9) * 0.14 + scrollRatio * 1.2 + pointer.y * 0.22;
       weightPlate.position.set(wpX, wpY, -0.4);
       weightPlate.scale.setScalar(scaleMult * 0.88);
       weightPlate.rotation.x = 0.45 + scrollRatio * 2.4 + pointer.y * 0.35;
@@ -212,7 +222,7 @@ export default function Pulse3DCanvas() {
       const dbAppear = Math.max(0, Math.min(1, (scrollRatio - 0.35) * 2.2));
       dumbbell.visible = dbAppear > 0.02;
       dumbbell.position.set(
-        (isMobile ? -1.4 : -3.3) + pointer.x * 0.2,
+        (isPhone ? -halfVisW * 0.55 : isTablet ? -halfVisW * 0.62 : -Math.min(3.5, halfVisW * 0.52)) + pointer.x * 0.2,
         -2.2 + scrollRatio * 1.85 + Math.sin(t * 1.3) * 0.12,
         0.2
       );

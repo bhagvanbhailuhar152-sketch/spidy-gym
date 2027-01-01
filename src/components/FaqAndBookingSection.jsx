@@ -178,7 +178,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.booking.namePlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-sm text-white placeholder:text-white/25 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-base sm:text-sm text-white placeholder:text-white/25 transition-colors"
                 />
               </div>
 
@@ -191,7 +191,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-sm text-white font-mono-tech transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-base sm:text-sm text-white font-mono-tech transition-colors"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
                   <select
                     value={goal}
                     onChange={(e) => setGoal(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-sm text-white transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-base sm:text-sm text-white transition-colors"
                   >
                     <option value="Lose fat">Lose fat</option>
                     <option value="Build muscle">Build muscle</option>
@@ -219,7 +219,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
                   <select
                     value={bestTime}
                     onChange={(e) => setBestTime(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-sm text-white transition-colors"
+                    className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-base sm:text-sm text-white transition-colors"
                   >
                     {t.booking.times.map((tm) => (
                       <option key={tm} value={tm}>
@@ -238,7 +238,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-sm text-white resize-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#080706] border border-white/10 focus:border-[#f0421c] focus:outline-none text-base sm:text-sm text-white resize-none transition-colors"
                 />
               </div>
 
@@ -251,7 +251,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-between gap-4 pl-6 pr-2 py-2.5 rounded-full bg-[#f0421c] hover:bg-[#ff532c] text-white text-sm font-bold shadow-[0_12px_32px_rgba(240,66,28,0.4)] transition-all hover:scale-[1.02] cursor-pointer"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-between gap-4 pl-6 pr-2 py-2.5 rounded-full bg-[#f0421c] hover:bg-[#ff532c] text-white text-sm font-bold shadow-[0_12px_32px_rgba(240,66,28,0.4)] transition-all hover:scale-[1.02] cursor-pointer"
               >
                 <span>{t.booking.submit}</span>
                 <span className="w-7 h-7 rounded-full bg-[#080706] text-white flex items-center justify-center">

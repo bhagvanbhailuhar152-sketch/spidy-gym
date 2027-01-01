@@ -24,16 +24,16 @@ export default function PricingSection({ t, onSelectPlan }) {
         </div>
 
         {/* 3 Separate Membership Cards Side-by-Side (Monthly ₹1,999 | Yearly ₹8,999 | Pro ₹12,999) */}
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-12 sm:mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 lg:gap-6 items-stretch max-w-md mx-auto md:max-w-none">
           {PRICING_DATA.map((tier) => {
             const isDark = tier.featured;
 
             return (
               <article
                 key={tier.id}
-                className={`relative rounded-3xl p-7 sm:p-9 flex flex-col justify-between transition-transform duration-300 ${
+                className={`relative rounded-3xl p-6 sm:p-7 md:p-5 lg:p-9 flex flex-col justify-between transition-transform duration-300 ${
                   isDark
-                    ? 'bg-[#0d0b0a] text-white shadow-[0_28px_70px_rgba(17,16,15,0.28)] lg:-translate-y-3 border border-black'
+                    ? 'bg-[#0d0b0a] text-white shadow-[0_28px_70px_rgba(17,16,15,0.28)] md:-translate-y-2 lg:-translate-y-3 border border-black'
                     : 'bg-white text-[#11100f] border border-black/10 shadow-sm'
                 }`}
               >

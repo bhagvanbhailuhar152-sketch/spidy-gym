@@ -43,14 +43,14 @@ export default function RoomsShowcase({ t }) {
       ref={sectionRef}
       className="relative bg-[#080706] border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Desktop Pinned Horizontal Track / Mobile Vertical+Horizontal Swipe */}
+      {/* Desktop Pinned Horizontal Track / Mobile+Tablet Vertical+Horizontal Swipe */}
       <div
         ref={trackRef}
-        className="lg:min-h-screen flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-12 px-5 sm:px-8 lg:px-14 py-20 lg:py-0 will-change-transform"
+        className="lg:min-h-screen flex flex-col lg:flex-row lg:items-center gap-8 sm:gap-10 lg:gap-12 px-5 sm:px-6 lg:px-14 py-16 sm:py-20 lg:py-16 will-change-transform"
       >
         {/* Left Title Block */}
         <div className="lg:w-[36vw] xl:w-[32vw] shrink-0 flex flex-col justify-center">
-          <div className="inline-flex items-center gap-2.5 mb-5 text-xs font-mono-tech tracking-widest uppercase text-[#a8a199]">
+          <div className="inline-flex items-center gap-2.5 mb-4 sm:mb-5 text-xs font-mono-tech tracking-widest uppercase text-[#a8a199]">
             <span className="w-5 h-[2px] bg-[#f0421c]" />
             <span>{t.rooms.eyebrow}</span>
           </div>
@@ -65,21 +65,22 @@ export default function RoomsShowcase({ t }) {
             {t.rooms.titleLine4}
           </h2>
 
-          <p className="mt-5 text-sm sm:text-base text-[#9b948c] max-w-sm leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#9b948c] max-w-sm leading-relaxed">
             {t.rooms.desc}
           </p>
 
-          <div className="mt-8 inline-flex items-center gap-2 text-[11px] font-mono-tech tracking-[0.22em] text-[#8f8881] uppercase">
-            <span>{t.rooms.scrollHint}</span>
+          <div className="mt-6 sm:mt-8 inline-flex items-center gap-2 text-[11px] font-mono-tech tracking-[0.22em] text-[#8f8881] uppercase">
+            <span className="lg:hidden">SWIPE CARDS →</span>
+            <span className="hidden lg:inline">{t.rooms.scrollHint}</span>
           </div>
         </div>
 
         {/* 4 Room Cards Horizontal Strip */}
-        <div className="flex gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-4 lg:pb-0 shrink-0 no-scrollbar">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 lg:pb-0 shrink-0 no-scrollbar">
           {ROOMS_DATA.map((room) => (
             <article
               key={room.id}
-              className="group relative w-[82vw] sm:w-[360px] lg:w-[400px] xl:w-[430px] h-[460px] sm:h-[520px] shrink-0 snap-start rounded-3xl overflow-hidden bg-[#120f0d] border border-white/10 hover:border-[#f0421c]/60 transition-colors duration-500 shadow-2xl"
+              className="group relative w-[84vw] sm:w-[340px] md:w-[360px] lg:w-[380px] xl:w-[430px] h-[410px] sm:h-[450px] xl:h-[510px] shrink-0 snap-start rounded-3xl overflow-hidden bg-[#120f0d] border border-white/10 hover:border-[#f0421c]/60 transition-colors duration-500 shadow-2xl"
             >
               <img
                 src={room.image}

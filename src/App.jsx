@@ -125,7 +125,7 @@ export default function App() {
         <FaqAndBookingSection t={t} bookingDraft={bookingDraft} />
       </main>
 
-      <footer className="bg-[#080706] border-t border-white/[0.06] py-8 px-5 sm:px-8">
+      <footer className="bg-[#080706] border-t border-white/[0.06] pt-8 pb-24 sm:pb-14 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8f8881]">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#f0421c]" />

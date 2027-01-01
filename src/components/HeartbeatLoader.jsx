@@ -164,16 +164,17 @@ export default function HeartbeatLoader({ onComplete, t }) {
       {/* Loader Corner Metadata */}
       <div
         ref={metaRef}
-        className="absolute inset-x-0 bottom-6 px-6 md:px-10 flex items-center justify-between text-[11px] font-mono-tech tracking-[0.2em] uppercase text-[#8f8881]"
+        className="absolute inset-x-0 bottom-4 sm:bottom-6 px-4 sm:px-6 md:px-10 pb-[env(safe-area-inset-bottom)] flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono-tech tracking-[0.14em] sm:tracking-[0.2em] uppercase text-[#8f8881]"
       >
-        <div className="flex items-center gap-3">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#f0421c] animate-ping" />
-          <span>{GYM_CONFIG.locationShort}</span>
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#f0421c] animate-ping shrink-0" />
+          <span className="sm:hidden truncate">{GYM_CONFIG.brand} GYM</span>
+          <span className="hidden sm:inline truncate">{GYM_CONFIG.locationShort}</span>
         </div>
-        <div className="flex items-center gap-3 text-white/90">
+        <div className="flex items-center gap-2 sm:gap-3 text-white/90 shrink-0">
           <span className="text-[#8f8881] hidden sm:inline">{t.loader.status}</span>
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">
-            <span className="w-2 h-2 rounded-full bg-[#f0421c]" />
+          <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/[0.04] border border-white/10">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#f0421c]" />
             <span className="tabular-nums font-bold">{String(bpm).padStart(3, '0')} {t.loader.bpmUnit}</span>
           </span>
         </div>

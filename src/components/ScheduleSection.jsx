@@ -76,8 +76,8 @@ export default function ScheduleSection({ t, onBookClass }) {
           </div>
         </div>
 
-        {/* Class Schedule Rows */}
-        <div className="divide-y divide-black/10">
+        {/* Class Schedule Rows (Cards on phone, clean table rows on tablet+) */}
+        <div className="mt-4 sm:mt-0 space-y-3 sm:space-y-0 sm:divide-y sm:divide-black/10">
           {filteredClasses.length === 0 ? (
             <div className="py-12 text-center text-sm text-[#68625c]">{t.schedule.empty}</div>
           ) : (
@@ -86,9 +86,9 @@ export default function ScheduleSection({ t, onBookClass }) {
               return (
                 <div
                   key={cls.id}
-                  className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-black/[0.02] px-2 -mx-2 rounded-xl transition-colors"
+                  className="p-4 sm:p-0 sm:py-5 md:py-6 rounded-2xl sm:rounded-xl bg-white/80 sm:bg-transparent border border-black/[0.06] sm:border-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 hover:bg-black/[0.02] sm:px-2 sm:-mx-2 transition-colors"
                 >
-                  <div className="flex items-baseline gap-6 sm:gap-10 min-w-0 sm:w-[40%]">
+                  <div className="flex items-baseline gap-4 sm:gap-6 md:gap-10 min-w-0 sm:w-[38%]">
                     <span className="font-mono-tech text-sm sm:text-base font-medium text-[#5a544e] shrink-0">
                       {cls.time}
                     </span>
@@ -108,7 +108,7 @@ export default function ScheduleSection({ t, onBookClass }) {
 
                   {/* Spots Left Progress Bar */}
                   <div className="sm:w-[22%]">
-                    <div className="h-[3px] w-full max-w-[160px] rounded-full bg-black/10 overflow-hidden">
+                    <div className="h-[3px] w-full sm:max-w-[160px] rounded-full bg-black/10 overflow-hidden">
                       <div
                         className="h-full bg-[#f0421c] rounded-full transition-all duration-500"
                         style={{ width: `${Math.max(15, fillRatio)}%` }}
@@ -119,7 +119,7 @@ export default function ScheduleSection({ t, onBookClass }) {
                     </div>
                   </div>
 
-                  <div className="flex sm:justify-end">
+                  <div className="flex sm:justify-end pt-1 sm:pt-0">
                     <button
                       onClick={() =>
                         onBookClass({
@@ -129,7 +129,7 @@ export default function ScheduleSection({ t, onBookClass }) {
                           category: cls.category,
                         })
                       }
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#11100f] hover:bg-[#f0421c] text-white text-xs font-bold transition-colors cursor-pointer"
+                      className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 sm:px-4 py-2 rounded-full bg-[#11100f] hover:bg-[#f0421c] text-white text-xs font-bold transition-colors cursor-pointer"
                     >
                       <span>{t.schedule.book}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
