@@ -12,6 +12,8 @@ import LiveBpmPill from './components/LiveBpmPill';
 import HeroSection from './components/HeroSection';
 import StorySection from './components/StorySection';
 import RoomsShowcase from './components/RoomsShowcase';
+import BlueprintSection from './components/BlueprintSection';
+import PerformanceLabSection from './components/PerformanceLabSection';
 import ScheduleSection from './components/ScheduleSection';
 import CoachesSection from './components/CoachesSection';
 import PricingSection from './components/PricingSection';
@@ -57,6 +59,14 @@ export default function App() {
       target.scrollIntoView({ behavior: 'smooth' });
     }
   }, []);
+
+  const handleApplyDraft = useCallback(
+    (draft) => {
+      setBookingDraft(draft);
+      scrollToSection('booking');
+    },
+    [scrollToSection]
+  );
 
   const handleBookClass = useCallback(
     ({ className, dayText, time, category }) => {
@@ -112,6 +122,12 @@ export default function App() {
         {/* 03 Pinned Horizontal 4 Rooms Showcase */}
         <RoomsShowcase t={t} />
 
+        {/* 03A Interactive 90-Day Training Blueprint & Weekly Split */}
+        <BlueprintSection onSelectPhase={handleApplyDraft} />
+
+        {/* 03B Interactive Performance Lab (HR Zones, Calories & Macros, 1RM Strength) */}
+        <PerformanceLabSection onApplyTargets={handleApplyDraft} />
+
         {/* 04 Live Class Schedule (Cream Contrast Band) */}
         <ScheduleSection t={t} onBookClass={handleBookClass} />
 
@@ -121,7 +137,7 @@ export default function App() {
         {/* 06 Membership Plans: Monthly ₹1,999 | Yearly ₹8,999 | Pro ₹12,999 */}
         <PricingSection t={t} onSelectPlan={handleSelectPricingPlan} />
 
-        {/* 07 FAQ Accordion + 08 One-Tap WhatsApp Booking */}
+        {/* 07 FAQ Accordion + 08 One-Tap WhatsApp Booking & Live Guest Pass */}
         <FaqAndBookingSection t={t} bookingDraft={bookingDraft} />
       </main>
 

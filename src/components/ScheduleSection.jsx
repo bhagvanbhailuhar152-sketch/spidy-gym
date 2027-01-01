@@ -1,17 +1,33 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { CLASSES_DATA, SCHEDULE_DAYS } from '../data/gymData';
 
 const CATEGORIES = ['All', 'Strength', 'Conditioning', 'Boxing', 'Recovery'];
+const COACH_FILTERS = ['All Coaches', 'Sofiane', 'Amine', 'Lina', 'Rayan'];
 
 export default function ScheduleSection({ t, onBookClass }) {
   const [selectedDay, setSelectedDay] = useState(SCHEDULE_DAYS[0].id);
   const [selectedCat, setSelectedCat] = useState('All');
+  const [selectedCoach, setSelectedCoach] = useState('All Coaches');
+  const [reservedIds, setReservedIds] = useState([]);
 
   const dayObj = SCHEDULE_DAYS.find((d) => d.id === selectedDay) || SCHEDULE_DAYS[0];
   const filteredClasses = CLASSES_DATA.filter(
-    (c) => c.day === selectedDay && (selectedCat === 'All' || c.category === selectedCat)
+    (c) =>
+      c.day === selectedDay &&
+      (selectedCat === 'All' || c.category === selectedCat) &&
+      (selectedCoach === 'All Coaches' || c.coach === selectedCoach)
   );
+
+  const handleReserve = (cls) => {
+    setReservedIds((prev) => (prev.includes(cls.id) ? prev : [...prev, cls.id]));
+    onBookClass({
+      className: cls.name,
+      dayText: `${dayObj.dayLabel} ${dayObj.num}`,
+      time: cls.time,
+      category: cls.category,
+    });
+  };
 
   return (
     <section id="schedule" className="relative py-24 sm:py-32 px-5 sm:px-8 bg-[#f2efe9] text-[#11100f]">
@@ -22,15 +38,36 @@ export default function ScheduleSection({ t, onBookClass }) {
           <span>{t.schedule.eyebrow}</span>
         </div>
 
-        <h2 className="font-display font-black uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#11100f]">
-          {t.schedule.titleLine1}
-          <br />
-          <span className="text-[#f0421c]">{t.schedule.titleLine2Pre}</span> {t.schedule.titleLine2Post}
-        </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h2 className="font-display font-black uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.94] tracking-tight text-[#11100f]">
+              {t.schedule.titleLine1}
+              <br />
+              <span className="text-[#f0421c]">{t.schedule.titleLine2Pre}</span> {t.schedule.titleLine2Post}
+            </h2>
 
-        <p className="mt-4 text-sm sm:text-base text-[#5a544e] max-w-md">
-          {t.schedule.desc}
-        </p>
+            <p className="mt-4 text-sm sm:text-base text-[#5a544e] max-w-md">
+              {t.schedule.desc}
+            </p>
+          </div>
+
+          {/* Coach Filter Dropdown */}
+          <div className="flex items-center gap-2 self-start md:self-auto">
+            <span className="text-[11px] font-mono-tech uppercase text-[#68625c]">Coach:</span>
+            <select
+              value={selectedCoach}
+              onChange={(e) => setSelectedCoach(e.target.value)}
+              aria-label="Filter classes by coach"
+              className="px-4 py-2 rounded-full bg-white border border-black/10 text-base sm:text-xs font-bold text-[#11100f] focus:outline-none focus:border-[#f0421c] cursor-pointer"
+            >
+              {COACH_FILTERS.map((coach) => (
+                <option key={coach} value={coach}>
+                  {coach}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
 
         {/* Controls Bar: Days Left + Categories Right */}
         <div className="mt-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-black/10">
@@ -82,7 +119,9 @@ export default function ScheduleSection({ t, onBookClass }) {
             <div className="py-12 text-center text-sm text-[#68625c]">{t.schedule.empty}</div>
           ) : (
             filteredClasses.map((cls) => {
-              const fillRatio = ((cls.maxSpots - cls.spotsLeft) / cls.maxSpots) * 100;
+              const isReserved = reservedIds.includes(cls.id);
+              const spotsLeft = Math.max(0, cls.spotsLeft - (isReserved ? 1 : 0));
+              const fillRatio = ((cls.maxSpots - spotsLeft) / cls.maxSpots) * 100;
               return (
                 <div
                   key={cls.id}
@@ -115,24 +154,30 @@ export default function ScheduleSection({ t, onBookClass }) {
                       />
                     </div>
                     <div className="mt-1.5 text-[11px] font-mono-tech text-[#68625c]">
-                      {cls.spotsLeft} {t.schedule.spotsLeft}
+                      {spotsLeft} {t.schedule.spotsLeft}
                     </div>
                   </div>
 
                   <div className="flex sm:justify-end pt-1 sm:pt-0">
                     <button
-                      onClick={() =>
-                        onBookClass({
-                          className: cls.name,
-                          dayText: `${dayObj.dayLabel} ${dayObj.num}`,
-                          time: cls.time,
-                          category: cls.category,
-                        })
-                      }
-                      className="w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 sm:px-4 py-2 rounded-full bg-[#11100f] hover:bg-[#f0421c] text-white text-xs font-bold transition-colors cursor-pointer"
+                      onClick={() => handleReserve(cls)}
+                      className={`w-full sm:w-auto min-h-[42px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                        isReserved
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-[#11100f] hover:bg-[#f0421c] text-white'
+                      }`}
                     >
-                      <span>{t.schedule.book}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      {isReserved ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Reserved</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{t.schedule.book}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </div>

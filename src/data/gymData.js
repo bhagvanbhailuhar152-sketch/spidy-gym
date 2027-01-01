@@ -213,3 +213,115 @@ export const FAQ_DATA = [
     a: 'Yes, free reserved underground and street-level member parking right outside the entrance from 05:30 to 23:00.',
   },
 ];
+
+export const BLUEPRINT_PHASES = [
+  {
+    id: 'p1',
+    tag: 'DAYS 01–30',
+    title: 'FOUNDATION & HABIT',
+    subtitle: 'Movement mastery, joint durability, and finding your baseline heart-rate zones.',
+    milestone: 'Day-1 Movement Check + Day-3 Coach Follow-Up',
+    metrics: [
+      { label: 'Weekly Target', val: '3 Coached Sessions' },
+      { label: 'HR Focus', val: 'Zone 2–3 (65–78%)' },
+      { label: 'Coach Focus', val: 'Barbell depth & breathing' },
+    ],
+    weekSplit: [
+      { day: 'MON', focus: 'Strength Foundation', zone: 'Strength', dur: '60m' },
+      { day: 'TUE', focus: 'Zone 2 Erg & Sled', zone: 'Conditioning', dur: '45m' },
+      { day: 'WED', focus: 'Mobility + Sauna', zone: 'Recovery', dur: '45m' },
+      { day: 'THU', focus: 'Boxing Footwork', zone: 'Boxing', dur: '55m' },
+      { day: 'FRI', focus: 'Full-Body Barbell', zone: 'Strength', dur: '60m' },
+      { day: 'SAT', focus: 'Active Plunge Reset', zone: 'Recovery', dur: '40m' },
+    ],
+  },
+  {
+    id: 'p2',
+    tag: 'DAYS 31–60',
+    title: 'PROGRESSIVE LOAD',
+    subtitle: 'Structured strength progression paired with lactate-threshold conditioning blocks.',
+    milestone: 'Day-30 Body Composition Scan & Load Calibration',
+    metrics: [
+      { label: 'Weekly Target', val: '4 Coached Sessions' },
+      { label: 'HR Focus', val: 'Zone 3–4 (75–88%)' },
+      { label: 'Coach Focus', val: 'Tempo & progressive overload' },
+    ],
+    weekSplit: [
+      { day: 'MON', focus: 'Lower Strength 5×5', zone: 'Strength', dur: '60m' },
+      { day: 'TUE', focus: 'Engine 45 Threshold', zone: 'Conditioning', dur: '45m' },
+      { day: 'WED', focus: 'Pad Work & Heavy Bag', zone: 'Boxing', dur: '60m' },
+      { day: 'THU', focus: 'Cold Plunge 6°C + Hip', zone: 'Recovery', dur: '45m' },
+      { day: 'FRI', focus: 'Upper Pull & Press', zone: 'Strength', dur: '60m' },
+      { day: 'SAT', focus: 'Turf Team Relay', zone: 'Conditioning', dur: '55m' },
+    ],
+  },
+  {
+    id: 'p3',
+    tag: 'DAYS 61–90',
+    title: 'PEAK PERFORMANCE',
+    subtitle: 'Maximal power output, rapid heart-rate recovery between rounds, and benchmark testing.',
+    milestone: 'Day-90 1RM Test & Resting HR Benchmark',
+    metrics: [
+      { label: 'Weekly Target', val: '4–5 Sessions' },
+      { label: 'HR Focus', val: 'Zone 4–5 Intervals' },
+      { label: 'Coach Focus', val: 'Peak power & recovery drop' },
+    ],
+    weekSplit: [
+      { day: 'MON', focus: 'Olympic & Squat Peak', zone: 'Strength', dur: '60m' },
+      { day: 'TUE', focus: 'Sparring Mechanics', zone: 'Boxing', dur: '60m' },
+      { day: 'WED', focus: 'VO2 Max Assault Bike', zone: 'Conditioning', dur: '45m' },
+      { day: 'THU', focus: 'Contrast Sauna/Plunge', zone: 'Recovery', dur: '50m' },
+      { day: 'FRI', focus: 'Deadlift & Bench Test', zone: 'Strength', dur: '60m' },
+      { day: 'SAT', focus: 'Fighter Conditioning', zone: 'Boxing', dur: '60m' },
+    ],
+  },
+];
+
+export const HR_ZONES_META = [
+  {
+    zone: 'Z1',
+    name: 'Active Recovery',
+    minPct: 0.5,
+    maxPct: 0.6,
+    calHr: 320,
+    benefit: 'Flushes soreness, lowers resting heart rate, boosts blood flow.',
+    color: '#94a3b8',
+  },
+  {
+    zone: 'Z2',
+    name: 'Fat Burn Base',
+    minPct: 0.6,
+    maxPct: 0.7,
+    calHr: 480,
+    benefit: 'Builds aerobic base and maximizes fat oxidation without burnout.',
+    color: '#22c55e',
+  },
+  {
+    zone: 'Z3',
+    name: 'Engine Aerobic',
+    minPct: 0.7,
+    maxPct: 0.8,
+    calHr: 640,
+    benefit: 'Raises cardiovascular stamina for longer rounds & heavier sets.',
+    color: '#eab308',
+  },
+  {
+    zone: 'Z4',
+    name: 'Threshold Grit',
+    minPct: 0.8,
+    maxPct: 0.9,
+    calHr: 810,
+    benefit: 'Pushes lactate clearance — core zone for sleds, rowers & boxing.',
+    color: '#f97316',
+  },
+  {
+    zone: 'Z5',
+    name: 'Max Peak Effort',
+    minPct: 0.9,
+    maxPct: 1.0,
+    calHr: 960,
+    benefit: 'All-out 20–45s sprints driving VO2 max & explosive conditioning.',
+    color: '#f0421c',
+  },
+];
+

@@ -1,6 +1,7 @@
 export const UI_TEXT = {
   nav: {
     programs: 'Programs',
+    lab: 'Lab',
     schedule: 'Schedule',
     coaches: 'Coaches',
     pricing: 'Pricing',

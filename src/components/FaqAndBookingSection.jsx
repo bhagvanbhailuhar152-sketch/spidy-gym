@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, Minus, Plus } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Download, Minus, Plus, Ticket } from 'lucide-react';
 import { FAQ_DATA, GYM_CONFIG } from '../data/gymData';
 
 export default function FaqAndBookingSection({ t, bookingDraft }) {
@@ -13,7 +13,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
   );
   const [submitted, setSubmitted] = useState(false);
 
-  // Sync automatically whenever user picks a class from Schedule or a Pricing tier
+  // Sync automatically whenever user picks a class, lab target, blueprint phase, or pricing tier
   useEffect(() => {
     if (!bookingDraft) return;
     if (bookingDraft.goal) setGoal(bookingDraft.goal);
@@ -21,10 +21,74 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
     setSubmitted(false);
   }, [bookingDraft]);
 
+  const passId = `SPIDY-${String((name.trim().length * 137 + goal.length * 41) % 9000 + 1000)}`;
+
+  const handleDownloadPass = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 960;
+    canvas.height = 520;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Dark obsidian card base
+    ctx.fillStyle = '#080706';
+    ctx.fillRect(0, 0, 960, 520);
+
+    // Subtle accent border
+    ctx.strokeStyle = '#f0421c';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, 920, 480);
+
+    // Top orange bar
+    ctx.fillStyle = '#f0421c';
+    ctx.fillRect(20, 20, 920, 72);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'italic 900 34px Arial, sans-serif';
+    ctx.fillText('SPIDY PERFORMANCE GYM', 54, 68);
+
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(passId, 750, 65);
+
+    ctx.fillStyle = '#f0421c';
+    ctx.font = 'bold 18px monospace';
+    ctx.fillText('FREE 60-MIN TRIAL + HEART-RATE CHECK', 54, 150);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 48px Arial, sans-serif';
+    ctx.fillText((name.trim() || 'GUEST ATHLETE').toUpperCase(), 54, 224);
+
+    ctx.fillStyle = '#b8b1a9';
+    ctx.font = '24px Arial, sans-serif';
+    ctx.fillText(`Goal: ${goal}  ·  Preferred Window: ${bestTime}`, 54, 280);
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(54, 340);
+    ctx.lineTo(906, 340);
+    ctx.stroke();
+
+    ctx.fillStyle = '#8f8881';
+    ctx.font = '18px monospace';
+    ctx.fillText(`LOCATION: ${GYM_CONFIG.address}`, 54, 392);
+    ctx.fillText(`HOURS: ${GYM_CONFIG.hours}`, 54, 428);
+
+    ctx.fillStyle = '#22c55e';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText('VALID FOR 1 FREE SESSION · ₹0 DUE', 54, 470);
+
+    const link = document.createElement('a');
+    link.download = `SPIDY-Free-Pass-${passId}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const compiled = [
       message,
+      `Pass ID: ${passId}`,
       name ? `Name: ${name}` : '',
       phone.trim().length > 4 ? `Phone: ${phone}` : '',
       `Goal: ${goal}`,
@@ -99,7 +163,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
         </div>
       </section>
 
-      {/* 08 One-Tap WhatsApp Booking Section */}
+      {/* 08 One-Tap WhatsApp Booking & Live Guest Pass Section */}
       <section
         id="booking"
         className="relative py-24 sm:py-32 px-5 sm:px-8 bg-[#080706] border-t border-white/[0.06] overflow-hidden"
@@ -108,7 +172,7 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
         <div className="absolute -bottom-32 right-0 w-[520px] h-[520px] rounded-full bg-[#f0421c]/[0.07] blur-[140px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start relative z-10">
-          {/* Left Copy & Studio Details */}
+          {/* Left Copy, Live Digital Guest Pass & Studio Details */}
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2.5 mb-5 text-xs font-mono-tech tracking-widest uppercase text-[#a8a199]">
               <span className="w-5 h-[2px] bg-[#f0421c]" />
@@ -131,11 +195,38 @@ export default function FaqAndBookingSection({ t, bookingDraft }) {
               {t.booking.desc}
             </p>
 
-            <div className="mt-6 inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15 text-[10px] font-mono-tech tracking-[0.2em] uppercase text-white">
-              {t.booking.pill}
+            {/* Live Digital Free Trial Pass Preview */}
+            <div className="mt-7 max-w-md rounded-2xl overflow-hidden bg-gradient-to-br from-[#1b120e] to-[#0d0b0a] border border-[#f0421c]/45 shadow-2xl">
+              <div className="px-4 py-2.5 bg-[#f0421c] flex items-center justify-between text-white">
+                <div className="inline-flex items-center gap-2 text-[11px] font-mono-tech font-bold uppercase tracking-widest">
+                  <Ticket className="w-3.5 h-3.5" />
+                  <span>SPIDY FREE GUEST PASS</span>
+                </div>
+                <span className="text-[11px] font-mono-tech font-bold">{passId}</span>
+              </div>
+              <div className="p-4 sm:p-5 flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono-tech uppercase text-[#8f8881]">ATHLETE PASS HOLDER</div>
+                  <div className="mt-0.5 font-display font-black uppercase text-lg sm:text-xl text-white truncate">
+                    {name.trim() || 'YOUR NAME HERE'}
+                  </div>
+                  <div className="mt-1 text-[11px] font-mono-tech text-[#f0421c]">
+                    {goal} · {bestTime} · ₹0 Trial
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDownloadPass}
+                  title="Download Guest Pass PNG"
+                  className="shrink-0 min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Save<span className="hidden sm:inline"> Pass</span></span>
+                </button>
+              </div>
             </div>
 
-            <div className="mt-10 pt-8 border-t border-white/10 space-y-4 text-xs sm:text-sm">
+            <div className="mt-9 pt-8 border-t border-white/10 space-y-4 text-xs sm:text-sm">
               <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-8">
                 <span className="w-32 text-[10px] font-mono-tech uppercase tracking-widest text-[#8f8881]">
                   {t.booking.whereLabel}

@@ -22,6 +22,7 @@ export default function Navbar({ t, onScrollTo }) {
 
   const navItems = [
     { id: 'rooms', label: t.nav.programs },
+    { id: 'lab', label: t.nav.lab },
     { id: 'schedule', label: t.nav.schedule },
     { id: 'coaches', label: t.nav.coaches },
     { id: 'pricing', label: t.nav.pricing },
